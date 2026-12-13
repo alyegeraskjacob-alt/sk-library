@@ -188,4 +188,3 @@ $("vGrid").onclick = function () { state.mode = "grid"; draw(); };
 $("vList").onclick = function () { state.mode = "list"; draw(); };
 $("q").addEventListener("input", draw);
 $("searchForm").addEventListener("submit", function (e) { e.preventDefault(); $("catalogue").scrollIntoView(); });
-       
