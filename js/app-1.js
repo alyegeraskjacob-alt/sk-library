@@ -44,7 +44,7 @@ $("banner").addEventListener("click", function () { this.hidden = true; });
 function fetchBooks(extra) {
   var url = SUPABASE_URL + "/rest/v1/books?select=id,title,author,description,is_premium,cover_color,cover_url,file_path,audio_path,downloadable," +
     extra + "categories(name)&status=eq.published&order=created_at.desc";
-  return fetch(url, { headers: { apikey: SUPABASE_ANON_KEY, Authorization: "Bearer " + SUPABASE_ANON_KEY } })
+  return fetch(url, { headers: SUPABASE_ANON_KEY.indexOf("sb_") === 0 ? { apikey: SUPABASE_ANON_KEY } : { apikey: SUPABASE_ANON_KEY, Authorization: "Bearer " + SUPABASE_ANON_KEY } })
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
 }
 
@@ -188,4 +188,4 @@ $("vGrid").onclick = function () { state.mode = "grid"; draw(); };
 $("vList").onclick = function () { state.mode = "list"; draw(); };
 $("q").addEventListener("input", draw);
 $("searchForm").addEventListener("submit", function (e) { e.preventDefault(); $("catalogue").scrollIntoView(); });
-  
+       
