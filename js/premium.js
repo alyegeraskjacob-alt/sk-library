@@ -30,9 +30,31 @@ function fillPlans() {
   }).join("");
 }
 
+/* Paiement manuel par mobile money : le lecteur paie, envoie la preuve sur WhatsApp, l'éditeur active le Premium. */
+function openManual() {
+  var P = PAYMENT, m = $("manual"), wa = String(P.whatsapp).replace(/\D/g, "");
+  if (!m) { m = document.createElement("div"); m.id = "manual"; m.className = "aform"; $("payDlg").querySelector(".dbody").appendChild(m); }
+  $("payForm").hidden = true; $("payNote").textContent = isPremium() ? "Votre Premium est actif. Un nouveau paiement le prolonge." : "";
+  function link(o) {
+    var t = "Bonjour, je veux activer Premium (" + o.label + ", " + o.prix + ") sur SK DIGITAL LIBRARY. Mon e-mail : " + user.email + ". Voici ma preuve de paiement.";
+    return "https://wa.me/" + wa + "?text=" + encodeURIComponent(t);
+  }
+  m.innerHTML = "<p><b>1. Payez par mobile money</b></p><p>Envoyez le montant par M-Pesa, Airtel Money ou Orange Money au numéro :</p><p><b>" + esc(P.numero) + "</b>" + (P.nom ? " (" + esc(P.nom) + ")" : "") + "</p>" +
+    '<button class="btn alt" type="button" id="cpNum">Copier le numéro</button><p><b>2. Envoyez la preuve</b></p><p>Touchez votre offre : WhatsApp s’ouvre avec le message prêt. Joignez la capture du paiement.</p>' +
+    P.offres.map(function (o) { return '<a class="btn" target="_blank" rel="noopener noreferrer" href="' + esc(link(o)) + '">' + esc(o.label) + " : " + esc(o.prix) + "</a>"; }).join("") +
+    '<p class="note">Votre Premium est activé dès que le paiement est vérifié, avec l’e-mail de votre compte : ' + esc(user.email) + '.</p><div class="dact"><button class="btn alt" type="button" id="mClose">Fermer</button></div>';
+  $("cpNum").onclick = function () {
+    if (navigator.clipboard) navigator.clipboard.writeText(P.numero).then(function () { notify("Numéro copié."); }, function () { prompt("Copiez le numéro :", P.numero); });
+    else prompt("Copiez le numéro :", P.numero);
+  };
+  $("mClose").onclick = function () { $("payDlg").close(); };
+  $("payDlg").showModal();
+}
+
 function openPay() {
   if (!sb) { banner("Les paiements seront disponibles dès que Supabase sera configuré."); return; }
   if (!user) { $("authBtn").click(); return; }
+  if (typeof PAYMENT !== "undefined" && PAYMENT.mode === "manual") return openManual();
   $("payNote").textContent = "Chargement des offres…";
   $("payGo").disabled = true;
   $("payDlg").showModal();
