@@ -86,10 +86,11 @@ function drawUsers() {
   const rows = USERS.filter(u => !s || (u.email + " " + (u.display_name || "")).toLowerCase().includes(s));
   $("uList").innerHTML = rows.length ? rows.map(u => `
     <div class="arow" data-uid="${u.id}">
-     <div class="info"><b>${esc(u.display_name || "Sans nom")}</b><small>${esc(u.email)} · inscrit le ${new Date(u.created_at).toLocaleDateString("fr-FR")}</small></div>
+     <div class="info"><b>${esc(u.display_name || "Sans nom")}</b><small>${esc(u.email)} · inscrit le ${new Date(u.created_at).toLocaleDateString("fr-FR")}</small>${u.plan === "premium" ? `<small>Premium ${u.premium_until ? "jusqu’au " + new Date(u.premium_until).toLocaleDateString("fr-FR") : "sans limite"}</small>` : ""}</div>
      <div class="acts">
       <select class="uRole" aria-label="Rôle"${u.id === me.id ? " disabled" : ""}>${opts(ROLES, u.role)}</select>
       <select class="uPlan" aria-label="Offre">${opts(PLANS, u.plan)}</select>
+      <button class="btn alt" type="button" data-grant="1">+1 mois (2 $)</button><button class="btn alt" type="button" data-grant="12">+1 an (20 $)</button>
      </div></div>`).join("") : '<p class="empty">Aucun utilisateur trouvé.</p>';
 }
 
@@ -143,4 +144,14 @@ $("rvList").addEventListener("click", async e => {
   if (error) return toast("Action impossible : " + error.message, true);
   toast("Avis mis à jour."); loadRevs();
 });
-      
+
+$("uList").addEventListener("click", async e => {
+  const b = e.target.closest("[data-grant]");
+  if (!b) return;
+  const row = b.closest("[data-uid]"), months = Number(b.dataset.grant), amount = months === 12 ? 20 : 2;
+  if (!confirm("Activer " + (months === 12 ? "1 an" : "1 mois") + " de Premium (" + amount + " $) pour ce lecteur ?")) return;
+  const { error } = await sb.rpc("admin_grant_premium", { uid: row.dataset.uid, months, amount });
+  if (error) return toast("Activation impossible : " + error.message, true);
+  toast("Premium activé."); loadUsers();
+});
+                                               
