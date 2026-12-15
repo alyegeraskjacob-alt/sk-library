@@ -4,6 +4,15 @@
 var SUPABASE_URL = "https://qzjyrnulcjllfjeobltj.supabase.co";
 var SUPABASE_ANON_KEY = "sb_publishable_EfK_dYHtv3TqIGW1Rd88PA_yBwtj3H1";
 
+/* Paiement Premium par mobile money (activé à la main par l'administrateur). */
+var PAYMENT = {
+  mode: "manual",
+  numero: "+243864989190",
+  whatsapp: "+243977060272",
+  nom: "",
+  offres: [{ label: "1 mois", prix: "2 $" }, { label: "1 an", prix: "20 $" }]
+};
+
 /* Informations affichées sur la page des mentions légales (legal.html). */
 var LEGAL = {
   editeur: "KISEMBO ALYEGERA SK",
@@ -23,3 +32,4 @@ var SOCIAL = {
   whatsapp: "",
   email: ""
 };
+   
