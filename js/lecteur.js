@@ -50,7 +50,9 @@ function saveAudio(force) {
   if (!sb || !user || !curBook || !curBook.id || !t) return;
   if (!force && Math.abs(t - audLast) < 5) return;
   audLast = t;
-  sb.from("reading_history").upsert({ user_id: user.id, book_id: curBook.id, audio_position: t, last_read_at: new Date().toISOString() }, { onConflict: "user_id,book_id" });
+  var rec = { user_id: user.id, book_id: curBook.id, audio_position: t, last_read_at: new Date().toISOString() };
+  if (a.duration) rec.progress = Math.min(100, Math.round(t / a.duration * 100));
+  sb.from("reading_history").upsert(rec, { onConflict: "user_id,book_id" });
 }
 
 function audioInit() {
@@ -86,4 +88,3 @@ lecteurCss.textContent = ".rseek{display:flex;align-items:center;gap:10px;paddin
   ".arow2{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}.atitle{font-weight:700;margin:0 0 10px}" +
   ".reader:fullscreen{width:100%;height:100%;max-width:none;max-height:none;border-radius:0}";
 document.head.appendChild(lecteurCss);
-    
