@@ -6,7 +6,11 @@ $("bkForm").addEventListener("submit", async e => {
       title: $("fTitle").value.trim(), author: $("fAuthor").value.trim(), description: $("fDesc").value.trim(),
       category_id: Number($("fCat").value) || null, status: $("fStatus").value,
       is_premium: $("fPrem").checked, downloadable: $("fDl").checked, cover_color: $("fCol").value,
-      external_url: $("fUrl").value.trim() || null
+      external_url: $("fUrl").value.trim() || null,
+      subtitle: $("fSub").value.trim() || null, publisher: $("fPub").value.trim() || null,
+      publication_year: Number($("fYear").value) || null, pages: Number($("fPages").value) || null, isbn: $("fIsbn").value.trim() || null,
+      language: $("fLang").value || "fr", original_language: $("fOlg").value || null, is_translation: $("fTr").checked,
+      license: $("fLic").value.trim() || null, keywords: $("fKw").value.trim() || null
     };
     if ($("fCover").files[0]) {
       const p = await upload("covers", "img", $("fCover").files[0]);
@@ -39,6 +43,8 @@ async function delBook(id) {
 async function loadCats() {
   const { data } = await sb.from("categories").select("*").order("name");
   CATS = data || [];
+  const l = await sb.from("languages").select("*").order("sort");
+  LANGS = l.data || [];
 }
 
 function renderCats() {
@@ -154,4 +160,15 @@ $("uList").addEventListener("click", async e => {
   if (error) return toast("Activation impossible : " + error.message, true);
   toast("Premium activé."); loadUsers();
 });
-                                               
+
+/* ---------- Langues ---------- */
+function renderLangs() {
+  $("lList").innerHTML = LANGS.map(l => `<div class="arow"><div class="info"><b>${esc(l.name)}</b><small>${esc(l.code)}</small></div></div>`).join("") || '<p class="empty">Aucune langue.</p>';
+}
+$("langForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const { error } = await sb.from("languages").insert({ code: $("lCode").value.trim().toLowerCase(), name: $("lName").value.trim(), sort: LANGS.length + 1 });
+  if (error) return toast("Ajout impossible : " + error.message, true);
+  $("lCode").value = ""; $("lName").value = ""; await loadCats(); renderLangs(); toast("Langue ajoutée.");
+});
+                                                                 
