@@ -51,6 +51,9 @@
   <div id="t-cats" hidden>
    <form class="bar" id="catForm"><input id="cName" class="inp" placeholder="Nouvelle catégorie" required aria-label="Nom de la catégorie"><button class="btn" type="submit">Ajouter</button></form>
    <div id="cList"></div>
+   <h3 style="margin:28px 0 8px">Langues</h3>
+   <form class="bar" id="langForm"><input id="lCode" class="inp" placeholder="Code (ex. sw)" required maxlength="5" pattern="[a-z]{2,5}" aria-label="Code de la langue"><input id="lName" class="inp" placeholder="Nom (ex. Swahili)" required aria-label="Nom de la langue"><button class="btn" type="submit">Ajouter</button></form>
+   <div id="lList"></div>
   </div>
 
   <div id="t-revs" hidden>
@@ -76,6 +79,16 @@
    <label>Titre<input id="fTitle" required></label>
    <label>Auteur<input id="fAuthor" required></label>
    <label>Description<textarea id="fDesc" rows="3"></textarea></label>
+   <label>Sous-titre<input id="fSub"></label>
+   <label>Éditeur<input id="fPub"></label>
+   <label>Année de publication<input id="fYear" type="number" min="0" max="2100" inputmode="numeric"></label>
+   <label>Nombre de pages<input id="fPages" type="number" min="1" inputmode="numeric"></label>
+   <label>ISBN<input id="fIsbn"></label>
+   <label>Langue du livre<select id="fLang"></select></label>
+   <label>Langue originale<select id="fOlg"></select></label>
+   <label class="chk"><input type="checkbox" id="fTr"> C’est une traduction</label>
+   <label>Licence et conditions de diffusion<input id="fLic" placeholder="Domaine public, CC BY, autorisation de l’auteur…"></label>
+   <label>Mots-clés (séparés par des virgules)<input id="fKw"></label>
    <label>Catégorie<select id="fCat"></select></label>
    <label>Statut<select id="fStatus"><option value="pending">En attente</option><option value="published">Publié</option><option value="rejected">Rejeté</option></select></label>
    <label class="chk"><input type="checkbox" id="fPrem"> Réservé aux abonnés Premium</label>
@@ -96,5 +109,5 @@
 <script src="js/admin-1.js"></script>
 <script src="js/admin-2.js"></script>
 </body>
-                                                                       </html>
-                                                                       
+                                   </html>
+                                   
