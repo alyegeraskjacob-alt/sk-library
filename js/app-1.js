@@ -2,23 +2,24 @@
    partage, menu, bulles et application installable. */
 
 var BOOKS = [
-  {"t": "Les Misérables", "a": "Victor Hugo", "c": "Romans et littérature", "p": 0, "col": "#6b1f2e", "d": "Grande fresque du XIXe siècle autour de Jean Valjean, ancien forçat en quête de rédemption.", "x": "https://www.gutenberg.org/ebooks/search/?query=Les+Mis%C3%A9rables"},
-  {"t": "Germinal", "a": "Émile Zola", "c": "Romans et littérature", "p": 0, "col": "#3b3f8f", "d": "Roman sur la vie, la misère et la révolte des mineurs du nord de la France.", "x": "https://www.gutenberg.org/ebooks/search/?query=Germinal"},
-  {"t": "Candide ou l’Optimisme", "a": "Voltaire", "c": "Romans et littérature", "p": 0, "col": "#a2531a", "d": "Conte philosophique et satirique : les mésaventures d’un jeune homme à qui l’on disait vivre dans le meilleur des mondes.", "x": "https://www.gutenberg.org/ebooks/search/?query=Candide"},
-  {"t": "Madame Bovary", "a": "Gustave Flaubert", "c": "Romans et littérature", "p": 0, "col": "#7a2f5a", "d": "Portrait d’une femme de province que l’ennui et les illusions romanesques conduisent à sa perte.", "x": "https://www.gutenberg.org/ebooks/search/?query=Madame+Bovary"},
-  {"t": "Le Tour du monde en quatre-vingts jours", "a": "Jules Verne", "c": "Romans et littérature", "p": 0, "col": "#1d4f7a", "d": "Le pari de Phileas Fogg : faire le tour de la Terre en quatre-vingts jours.", "x": "https://www.gutenberg.org/ebooks/search/?query=Tour+du+monde+en+quatre-vingts+jours"},
-  {"t": "Fables", "a": "Jean de La Fontaine", "c": "Livres PDF", "p": 0, "col": "#0b6b5c", "d": "Recueil de fables en vers où les animaux illustrent les travers des humains.", "x": "https://www.gutenberg.org/ebooks/search/?query=La+Fontaine+Fables"},
-  {"t": "Discours de la méthode", "a": "René Descartes", "c": "Livres PDF", "p": 0, "col": "#0a1f52", "d": "Texte fondateur de la pensée moderne sur la manière de bien conduire sa raison.", "x": "https://www.gutenberg.org/ebooks/search/?query=Discours+de+la+m%C3%A9thode"},
-  {"t": "Du contrat social", "a": "Jean-Jacques Rousseau", "c": "Livres PDF", "p": 0, "col": "#123a8f", "d": "Réflexion sur la légitimité du pouvoir politique et la souveraineté du peuple.", "x": "https://www.gutenberg.org/ebooks/search/?query=Du+contrat+social"},
-  {"t": "De l’origine des espèces", "a": "Charles Darwin", "c": "Documents scientifiques", "p": 0, "col": "#1d4f7a", "d": "Ouvrage fondateur de la théorie de l’évolution par sélection naturelle.", "x": "https://www.gutenberg.org/ebooks/search/?query=Darwin+origine+des+esp%C3%A8ces"},
-  {"t": "Introduction à l’étude de la médecine expérimentale", "a": "Claude Bernard", "c": "Médecine et santé", "p": 0, "col": "#0b6b5c", "d": "Les principes de la méthode expérimentale appliquée à la physiologie et à la médecine.", "x": "https://www.gutenberg.org/ebooks/search/?query=Claude+Bernard+m%C3%A9decine+exp%C3%A9rimentale"},
+  {"t": "Les Misérables", "a": "Victor Hugo", "c": "Littérature et romans", "p": 0, "col": "#6b1f2e", "d": "Grande fresque du XIXe siècle autour de Jean Valjean, ancien forçat en quête de rédemption.", "x": "https://www.gutenberg.org/ebooks/search/?query=Les+Mis%C3%A9rables"},
+  {"t": "Germinal", "a": "Émile Zola", "c": "Littérature et romans", "p": 0, "col": "#3b3f8f", "d": "Roman sur la vie, la misère et la révolte des mineurs du nord de la France.", "x": "https://www.gutenberg.org/ebooks/search/?query=Germinal"},
+  {"t": "Candide ou l’Optimisme", "a": "Voltaire", "c": "Littérature et romans", "p": 0, "col": "#a2531a", "d": "Conte philosophique et satirique : les mésaventures d’un jeune homme à qui l’on disait vivre dans le meilleur des mondes.", "x": "https://www.gutenberg.org/ebooks/search/?query=Candide"},
+  {"t": "Madame Bovary", "a": "Gustave Flaubert", "c": "Littérature et romans", "p": 0, "col": "#7a2f5a", "d": "Portrait d’une femme de province que l’ennui et les illusions romanesques conduisent à sa perte.", "x": "https://www.gutenberg.org/ebooks/search/?query=Madame+Bovary"},
+  {"t": "Le Tour du monde en quatre-vingts jours", "a": "Jules Verne", "c": "Littérature et romans", "p": 0, "col": "#1d4f7a", "d": "Le pari de Phileas Fogg : faire le tour de la Terre en quatre-vingts jours.", "x": "https://www.gutenberg.org/ebooks/search/?query=Tour+du+monde+en+quatre-vingts+jours"},
+  {"t": "Fables", "a": "Jean de La Fontaine", "c": "Littérature et romans", "p": 0, "col": "#0b6b5c", "d": "Recueil de fables en vers où les animaux illustrent les travers des humains.", "x": "https://www.gutenberg.org/ebooks/search/?query=La+Fontaine+Fables"},
+  {"t": "Discours de la méthode", "a": "René Descartes", "c": "Philosophie", "p": 0, "col": "#0a1f52", "d": "Texte fondateur de la pensée moderne sur la manière de bien conduire sa raison.", "x": "https://www.gutenberg.org/ebooks/search/?query=Discours+de+la+m%C3%A9thode"},
+  {"t": "Du contrat social", "a": "Jean-Jacques Rousseau", "c": "Philosophie", "p": 0, "col": "#123a8f", "d": "Réflexion sur la légitimité du pouvoir politique et la souveraineté du peuple.", "x": "https://www.gutenberg.org/ebooks/search/?query=Du+contrat+social"},
+  {"t": "De l’origine des espèces", "a": "Charles Darwin", "c": "Sciences", "p": 0, "col": "#1d4f7a", "d": "Ouvrage fondateur de la théorie de l’évolution par sélection naturelle.", "x": "https://www.gutenberg.org/ebooks/search/?query=Darwin+origine+des+esp%C3%A8ces"},
+  {"t": "Introduction à l’étude de la médecine expérimentale", "a": "Claude Bernard", "c": "Médecine", "p": 0, "col": "#0b6b5c", "d": "Les principes de la méthode expérimentale appliquée à la physiologie et à la médecine.", "x": "https://www.gutenberg.org/ebooks/search/?query=Claude+Bernard+m%C3%A9decine+exp%C3%A9rimentale"},
   {"t": "Candide (lecture audio)", "a": "Voltaire", "c": "Livres audio", "p": 0, "col": "#a2531a", "d": "Écoutez Candide lu à voix haute par des bénévoles, sur LibriVox.", "x": "https://librivox.org/search?q=candide"},
   {"t": "Fables de La Fontaine (lecture audio)", "a": "Jean de La Fontaine", "c": "Livres audio", "p": 0, "col": "#6b1f2e", "d": "Les fables en version audio gratuite, sur LibriVox.", "x": "https://librivox.org/search?q=fables+la+fontaine"}
 ];
 
 var CATINFO = [
-  ["Livres PDF"], ["Cours universitaires"], ["Romans et littérature"], ["Médecine et santé"],
-  ["Livres audio"], ["Documents scientifiques"], ["Mémoires et travaux académiques"]
+  ["Médecine"], ["Sciences"], ["Littérature et romans"], ["Cours universitaires"], ["Développement personnel"], ["Livres audio"],
+  ["Documents scientifiques"], ["Mémoires et travaux académiques"], ["Histoire et géographie"], ["Philosophie"],
+  ["Économie et gestion"], ["Informatique et technologies"]
 ];
 
 var $ = function (id) { return document.getElementById(id); };
@@ -48,14 +49,17 @@ function fetchBooks(extra) {
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
 }
 
+var FULL = "external_url,created_at,language,original_language,is_translation,subtitle,publisher,publication_year,pages,isbn,license,keywords,";
 /* Lit les ouvrages publiés dans Supabase ; sinon garde les exemples locaux. */
 function loadBooks() {
   if (typeof SUPABASE_URL === "undefined" || !SUPABASE_URL || !SUPABASE_ANON_KEY) return Promise.resolve(BOOKS);
-  return fetchBooks("external_url,").catch(function () { return fetchBooks(""); })
+  return fetchBooks(FULL).catch(function () { return fetchBooks("external_url,"); }).catch(function () { return fetchBooks(""); })
     .then(function (rows) {
       BOOKS = rows.map(function (x) {
         return {
           id: x.id, t: x.title, a: x.author, d: x.description || "",
+          lg: x.language || "fr", olg: x.original_language || "", tr: !!x.is_translation, st: x.subtitle || "", pub: x.publisher || "",
+          yr: x.publication_year || 0, pg: x.pages || 0, isbn: x.isbn || "", lic: x.license || "", kw: x.keywords || "", cr: x.created_at || "",
           c: x.categories ? x.categories.name : "Autres",
           p: x.is_premium ? 1 : 0, col: x.cover_color || "#123a8f",
           u: x.cover_url, f: x.file_path, au: x.audio_path, dl: !!x.downloadable,
@@ -131,6 +135,7 @@ function card(b) {
 }
 
 function draw() {
+  if (window.drawNew) return drawNew();
   var q = $("q").value.trim().toLowerCase(), v = state.view;
   var T = { discover: ["Catalogue", "Tous les livres"], library: ["Ma bibliothèque", "Ma collection"], favs: ["Favoris", "Mes favoris"] }[v];
   $("viewTitle").textContent = T[0]; $("allTitle").textContent = T[1];
@@ -188,3 +193,4 @@ $("vGrid").onclick = function () { state.mode = "grid"; draw(); };
 $("vList").onclick = function () { state.mode = "list"; draw(); };
 $("q").addEventListener("input", draw);
 $("searchForm").addEventListener("submit", function (e) { e.preventDefault(); $("catalogue").scrollIntoView(); });
+           
