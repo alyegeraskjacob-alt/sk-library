@@ -8,7 +8,7 @@ const STATUS = { pending: "En attente", published: "Publié", rejected: "Rejeté
 const ROLES = { reader: "Lecteur", author: "Auteur", admin: "Administrateur" };
 const PLANS = { free: "Gratuit", premium: "Premium" };
 
-let sb = null, me = null, CATS = [], BOOKS = [], USERS = [], editId = null;
+let sb = null, me = null, CATS = [], LANGS = [], BOOKS = [], USERS = [], editId = null;
 
 function toast(t, bad) {
   const n = $("toast");
@@ -57,7 +57,7 @@ function showTab(t) {
   ["stats", "books", "cats", "users", "revs"].forEach(x => { $("t-" + x).hidden = x !== t; });
   if (t === "stats") loadStats();
   if (t === "books") loadBooks();
-  if (t === "cats") renderCats();
+  if (t === "cats") { renderCats(); renderLangs(); }
   if (t === "users") loadUsers();
   if (t === "revs") loadRevs();
 }
@@ -129,6 +129,10 @@ function openBook(id) {
   $("fStatus").value = b.status || "pending";
   $("fPrem").checked = !!b.is_premium; $("fDl").checked = !!b.downloadable;
   $("fCol").value = b.cover_color || "#123a8f"; $("fUrl").value = b.external_url || "";
+  const lo = '<option value="">—</option>' + LANGS.map(l => `<option value="${esc(l.code)}">${esc(l.name)}</option>`).join("");
+  $("fLang").innerHTML = lo; $("fOlg").innerHTML = lo; $("fLang").value = b.language || "fr"; $("fOlg").value = b.original_language || "";
+  $("fSub").value = b.subtitle || ""; $("fPub").value = b.publisher || ""; $("fYear").value = b.publication_year || ""; $("fPages").value = b.pages || "";
+  $("fIsbn").value = b.isbn || ""; $("fTr").checked = !!b.is_translation; $("fLic").value = b.license || ""; $("fKw").value = b.keywords || "";
   ["fCover", "fPdf", "fAud"].forEach(k => { $(k).value = ""; });
   $("fInfo").textContent = id ? "Fichiers actuels : " + [b.cover_url && "couverture", b.file_path && "PDF", b.audio_path && "audio"].filter(Boolean).join(", ") +
     ". Choisir un nouveau fichier remplace l’ancien." : "Taille maximale par fichier : 50 Mo (offre gratuite Supabase).";
@@ -141,5 +145,5 @@ async function upload(bucket, folder, file) {
   const { error } = await sb.storage.from(bucket).upload(path, file, { contentType: file.type || undefined });
   if (error) throw error;
   return path;
-  }
-  
+                                                                        }
+                                
