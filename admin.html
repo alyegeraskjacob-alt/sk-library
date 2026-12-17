@@ -34,6 +34,8 @@
    <button type="button" role="tab" data-tab="cats">Catégories</button>
    <button type="button" role="tab" data-tab="users">Utilisateurs</button>
    <button type="button" role="tab" data-tab="revs">Avis</button>
+   <button type="button" role="tab" data-tab="pay">Paiements</button>
+   <button type="button" role="tab" data-tab="log">Journal</button>
   </div>
 
   <div id="t-stats"></div>
@@ -61,6 +63,16 @@
     <select id="rvFilter"><option value="flag">Signalés</option><option value="">Tous</option><option value="hidden">Masqués</option></select>
    </label></div>
    <div id="rvList"></div>
+  </div>
+
+  <div id="t-pay" hidden>
+   <p id="payTotal" class="lead"></p>
+   <div id="payList"></div>
+  </div>
+
+  <div id="t-log" hidden>
+   <p class="lead">Les actions sensibles : changements de statut des livres, comptes, avis et paiements.</p>
+   <div id="logList"></div>
   </div>
 
   <div id="t-users" hidden>
@@ -108,6 +120,7 @@
 <script src="js/config.js"></script>
 <script src="js/admin-1.js"></script>
 <script src="js/admin-2.js"></script>
+<script src="js/admin-3.js"></script>
 </body>
-                                   </html>
-                                   
+ </html>
+ 
