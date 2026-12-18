@@ -36,6 +36,7 @@
    <button type="button" role="tab" data-tab="revs">Avis</button>
    <button type="button" role="tab" data-tab="pay">Paiements</button>
    <button type="button" role="tab" data-tab="log">Journal</button>
+   <button type="button" role="tab" data-tab="bak">Sauvegarde</button>
   </div>
 
   <div id="t-stats"></div>
@@ -73,6 +74,13 @@
   <div id="t-log" hidden>
    <p class="lead">Les actions sensibles : changements de statut des livres, comptes, avis et paiements.</p>
    <div id="logList"></div>
+  </div>
+
+  <div id="t-bak" hidden>
+   <p class="lead">Téléchargez une copie de toutes vos données (livres, comptes, avis, paiements, journal) dans un seul fichier. Faites-le au moins une fois par mois et gardez le fichier en lieu sûr : il contient des adresses e-mail.</p>
+   <p><button class="btn" id="bkBtn" type="button">Télécharger la sauvegarde</button></p>
+   <p class="note" id="bkMsg" role="status"></p>
+   <p class="lead">Les fichiers (PDF, audio, couvertures) ne sont pas dans cette copie : ils restent dans le stockage de Supabase (menu Storage). Le code du site est conservé sur GitHub.</p>
   </div>
 
   <div id="t-users" hidden>
@@ -122,5 +130,4 @@
 <script src="js/admin-2.js"></script>
 <script src="js/admin-3.js"></script>
 </body>
- </html>
- 
+</html>
