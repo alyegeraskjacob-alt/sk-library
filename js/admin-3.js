@@ -99,8 +99,20 @@ async function loadLog() {
 const _showTab = showTab;
 showTab = function (t) {
   _showTab(t);
-  ["pay", "log"].forEach(x => { $("t-" + x).hidden = x !== t; });
+  ["pay", "log", "bak"].forEach(x => { $("t-" + x).hidden = x !== t; });
   if (t === "pay") loadPay();
   if (t === "log") loadLog();
 };
-  
+
+/* ---------- Sauvegarde ---------- */
+$("bkBtn").onclick = async () => {
+  $("bkMsg").textContent = "Préparation de la sauvegarde…";
+  const { data, error } = await sb.rpc("admin_backup");
+  if (error) { $("bkMsg").textContent = "Sauvegarde impossible. Avez-vous lancé le code SQL de la phase 15 ?"; return; }
+  const blob = new Blob([JSON.stringify(data, null, 1)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = "sk-library-sauvegarde-" + new Date().toISOString().slice(0, 10) + ".json";
+  document.body.appendChild(a); a.click(); a.remove();
+  $("bkMsg").textContent = "Sauvegarde téléchargée (" + Math.round(blob.size / 1024) + " Ko). Gardez-la en lieu sûr.";
+};
+                                                                                        
