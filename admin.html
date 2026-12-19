@@ -36,6 +36,7 @@
    <button type="button" role="tab" data-tab="revs">Avis</button>
    <button type="button" role="tab" data-tab="pay">Paiements</button>
    <button type="button" role="tab" data-tab="log">Journal</button>
+   <button type="button" role="tab" data-tab="imp">Importer</button>
    <button type="button" role="tab" data-tab="bak">Sauvegarde</button>
   </div>
 
@@ -74,6 +75,18 @@
   <div id="t-log" hidden>
    <p class="lead">Les actions sensibles : changements de statut des livres, comptes, avis et paiements.</p>
    <div id="logList"></div>
+  </div>
+
+  <div id="t-imp" hidden>
+   <p class="lead">Ajoutez plusieurs livres d’un coup à partir d’un tableau CSV. Collez le texte ci-dessous (ou choisissez un fichier .csv), puis touchez Analyser. Rien n’est ajouté avant que vous touchiez Importer.</p>
+   <label class="sel">Statut des livres importés
+    <select id="impStatus"><option value="published">Publié</option><option value="pending">En attente (à valider ensuite)</option></select>
+   </label>
+   <p><input type="file" id="impFile" accept=".csv,text/csv,text/plain" aria-label="Choisir un fichier CSV"></p>
+   <textarea id="impText" rows="8" class="inp" style="width:100%;font:.8rem ui-monospace,monospace" placeholder="titre;auteur;categorie;langue;annee;licence;lien;mots_cles;resume;premium" aria-label="Contenu du tableau CSV"></textarea>
+   <p class="bar"><button class="btn alt" id="impCheck" type="button">Analyser</button><button class="btn" id="impGo" type="button" hidden>Importer</button></p>
+   <div id="impPrev"></div>
+   <p class="note" id="impMsg" role="status"></p>
   </div>
 
   <div id="t-bak" hidden>
