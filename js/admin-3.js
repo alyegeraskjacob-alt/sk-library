@@ -99,7 +99,7 @@ async function loadLog() {
 const _showTab = showTab;
 showTab = function (t) {
   _showTab(t);
-  ["pay", "log", "bak"].forEach(x => { $("t-" + x).hidden = x !== t; });
+  ["pay", "log", "bak", "imp"].forEach(x => { $("t-" + x).hidden = x !== t; });
   if (t === "pay") loadPay();
   if (t === "log") loadLog();
 };
@@ -115,4 +115,73 @@ $("bkBtn").onclick = async () => {
   document.body.appendChild(a); a.click(); a.remove();
   $("bkMsg").textContent = "Sauvegarde téléchargée (" + Math.round(blob.size / 1024) + " Ko). Gardez-la en lieu sûr.";
 };
-                                                                                        
+
+/* ---------- Import en masse (CSV) ---------- */
+const COLORS = ["#123a8f", "#6b1f2e", "#0b6b5c", "#a2531a", "#3b3f8f", "#7a2f5a", "#1d4f7a", "#0a1f52"];
+const fold = s => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
+
+function parseCsv(text) {
+  const t = String(text).replace(/^\uFEFF/, "").replace(/\r/g, "");
+  const first = t.split("\n")[0] || "", d = first.split(";").length >= first.split(",").length ? ";" : ",";
+  const rows = []; let row = [], cur = "", q = false;
+  for (let i = 0; i < t.length; i++) {
+    const c = t[i];
+    if (q) { if (c === '"') { if (t[i + 1] === '"') { cur += '"'; i++; } else q = false; } else cur += c; }
+    else if (c === '"') q = true;
+    else if (c === d) { row.push(cur); cur = ""; }
+    else if (c === "\n") { row.push(cur); rows.push(row); row = []; cur = ""; }
+    else cur += c;
+  }
+  if (cur !== "" || row.length) { row.push(cur); rows.push(row); }
+  const head = (rows.shift() || []).map(fold);
+  return rows.filter(r => r.some(x => x.trim())).map(r => { const o = {}; head.forEach((h, i) => { o[h] = (r[i] || "").trim(); }); return o; });
+}
+
+function checkRows(list, cats, langs, existing) {
+  const cat = {}; cats.forEach(c => { cat[fold(c.name)] = c.id; });
+  const lg = {}; langs.forEach(l => { lg[fold(l.code)] = l.code; lg[fold(l.name)] = l.code; });
+  const seen = new Set(existing.map(b => fold(b.title) + "|" + fold(b.author)));
+  const ok = [], skip = [], bad = [];
+  list.forEach((r, i) => {
+    const n = i + 2, key = fold(r.titre) + "|" + fold(r.auteur), lang = fold(r.langue || "français");
+    if (!r.titre || !r.auteur) return bad.push("ligne " + n + " : titre ou auteur manquant");
+    if (!(fold(r.categorie) in cat)) return bad.push("ligne " + n + " : catégorie inconnue « " + r.categorie + " »");
+    if (!(lang in lg)) return bad.push("ligne " + n + " : langue inconnue « " + r.langue + " »");
+    if (r.lien && !/^https:\/\//i.test(r.lien)) return bad.push("ligne " + n + " : le lien doit commencer par https://");
+    if (seen.has(key)) return skip.push(r.titre);
+    seen.add(key);
+    ok.push({ title: r.titre, author: r.auteur, description: r.resume || null, category_id: cat[fold(r.categorie)], language: lg[lang],
+      publication_year: Number(r.annee) || null, license: r.licence || null, external_url: r.lien || null, keywords: r.mots_cles || null,
+      publisher: r.editeur || null, is_premium: fold(r.premium) === "oui", cover_color: COLORS[cat[fold(r.categorie)] % COLORS.length] });
+  });
+  return { ok, skip, bad };
+}
+
+let IMP = null;
+$("impFile").onchange = e => {
+  const f = e.target.files[0];
+  if (!f) return;
+  const r = new FileReader(); r.onload = () => { $("impText").value = r.result; }; r.readAsText(f, "utf-8");
+};
+$("impCheck").onclick = async () => {
+  $("impGo").hidden = true; $("impMsg").textContent = ""; IMP = null;
+  await loadBooks();
+  IMP = checkRows(parseCsv($("impText").value), CATS, LANGS, BOOKS);
+  const n = IMP.ok.length;
+  $("impPrev").innerHTML = `<p><b>${n}</b> livre(s) prêts à importer, <b>${IMP.skip.length}</b> déjà présents (ignorés), <b>${IMP.bad.length}</b> en erreur.</p>` +
+    (IMP.bad.length ? "<ul>" + IMP.bad.slice(0, 15).map(x => `<li>${esc(x)}</li>`).join("") + "</ul>" : "") +
+    (n ? "<p>Exemples :</p><ul>" + IMP.ok.slice(0, 5).map(b => `<li>${esc(b.title)} · ${esc(b.author)}</li>`).join("") + "</ul>" : "");
+  $("impGo").hidden = !n;
+};
+$("impGo").onclick = async () => {
+  if (!IMP || !IMP.ok.length || !confirm("Importer " + IMP.ok.length + " livre(s) ?")) return;
+  const status = $("impStatus").value; let done = 0;
+  for (let i = 0; i < IMP.ok.length; i += 40) {
+    const batch = IMP.ok.slice(i, i + 40).map(b => ({ ...b, status }));
+    const { error } = await sb.from("books").insert(batch);
+    if (error) { $("impMsg").textContent = done + " importé(s), puis erreur : " + error.message; return; }
+    done += batch.length; $("impMsg").textContent = done + " / " + IMP.ok.length + " importés…";
+  }
+  $("impMsg").textContent = done + " livre(s) importé(s). Retrouvez-les dans l’onglet Ouvrages.";
+  $("impGo").hidden = true; IMP = null; loadBooks();
+};
