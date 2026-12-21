@@ -53,6 +53,12 @@
    <label>Nom d’auteur affiché<input id="fAuthor" required></label>
    <label>Description<textarea id="fDesc" rows="3"></textarea></label>
    <label>Catégorie<select id="fCat"></select></label>
+   <label>Langue du livre<select id="fLang"></select></label>
+   <label>Éditeur (facultatif)<input id="fPub"></label>
+   <label>Année de publication (facultatif)<input id="fYear" type="number" min="0" max="2100" inputmode="numeric"></label>
+   <label>ISBN (facultatif)<input id="fIsbn"></label>
+   <label>Origine de vos droits<input id="fLic" required placeholder="Je suis l’auteur, domaine public, autorisation de l’éditeur…"></label>
+   <label>Mots-clés (séparés par des virgules)<input id="fKw"></label>
    <label>Image de couverture (facultatif)<input type="file" id="fCover" accept="image/*"></label>
    <label>Fichier PDF<input type="file" id="fPdf" accept="application/pdf"></label>
    <label>Fichier audio<input type="file" id="fAud" accept="audio/*"></label>
@@ -66,5 +72,6 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.111.0/dist/umd/supabase.min.js"></script>
 <script src="js/config.js"></script>
 <script src="js/author.js"></script>
+<script src="js/captcha.js"></script>
 </body>
 </html>
