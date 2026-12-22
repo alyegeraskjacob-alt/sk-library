@@ -39,7 +39,17 @@
    <h1 style="flex:1;font-size:1.8rem">Mes ouvrages</h1>
    <button class="btn" id="addBtn" type="button">Soumettre un ouvrage</button>
   </div>
-  <div id="list"></div>
+  <details class="box" id="pubBox">
+  <summary><b>Ma page publique d’auteur</b></summary>
+  <div class="aform" style="margin-top:10px">
+   <label>Biographie (600 caractères maximum)<textarea id="aBio" rows="5" maxlength="600"></textarea></label>
+   <label class="chk"><input type="checkbox" id="aPublic"> Afficher ma page publique (nom, photo, biographie et livres publiés)</label>
+   <p class="note">Votre nom public est celui de « Mon espace » sur le site, et votre photo celle de votre profil. Modifiez-les là-bas si besoin.</p>
+   <button class="btn alt" id="aSaveBio" type="button">Enregistrer ma page</button>
+   <p class="note" id="aBioMsg" role="status"></p>
+  </div>
+ </details>
+ <div id="list"></div>
  </div>
 </div>
 
