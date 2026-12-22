@@ -6,7 +6,7 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
 const STATUS = { pending: "En attente de validation", published: "Publié", rejected: "Rejeté" };
 
-let sb = null, me = null, prof = null, CATS = [], BOOKS = [], STATS = {}, editId = null;
+let sb = null, me = null, prof = null, CATS = [], LANGS = [], BOOKS = [], STATS = {}, editId = null;
 
 function toast(t, bad) {
   const n = $("toast");
@@ -23,13 +23,16 @@ if (window.supabase && typeof SUPABASE_URL !== "undefined" && SUPABASE_URL && SU
 /* ---------- Connexion ---------- */
 async function enter(u) {
   me = u; $("out").hidden = false; $("gate").hidden = true;
-  const { data } = await sb.from("profiles").select("role,display_name").eq("id", u.id).maybeSingle();
+  const { data } = await sb.from("profiles").select("role,display_name,bio,author_public").eq("id", u.id).maybeSingle();
   prof = data || {};
   $("me").textContent = prof.display_name || u.email;
+  $("aBio").value = prof.bio || ""; $("aPublic").checked = !!prof.author_public;
   if (prof.role === "reader") { $("become").hidden = false; $("app").hidden = true; return; }
   $("become").hidden = true; $("app").hidden = false;
   const c = await sb.from("categories").select("*").order("name");
   CATS = c.data || [];
+  const l = await sb.from("languages").select("*").order("sort");
+  LANGS = l.data || [];
   loadMine();
 }
 
@@ -67,7 +70,7 @@ function draw() {
     const st = STATS[b.id];
     const line = b.status === "published" && st
       ? `${st.reads} consultation(s) · ${st.favorites} favori(s) · ${st.avg_rating ? "note " + st.avg_rating + "/5 (" + st.reviews + " avis)" : "pas encore d’avis"}`
-      : (b.status === "rejected" ? "Vous pouvez corriger l’ouvrage et le renvoyer." : "Nous vérifions votre ouvrage avant de le publier.");
+      : (b.status === "rejected" ? (b.rejection_reason ? "Motif du refus : " + esc(b.rejection_reason) + ". " : "") + "Vous pouvez corriger l’ouvrage et le renvoyer." : "Nous vérifions votre ouvrage avant de le publier.");
     return `<div class="arow">
       <div class="info"><b>${esc(b.title)}</b><small>${esc(b.categories ? b.categories.name : "Sans catégorie")}</small>
        <div class="tags"><span class="tag st-${b.status}">${STATUS[b.status]}</span>${b.file_path ? '<span class="tag">PDF</span>' : ""}${b.audio_path ? '<span class="tag">Audio</span>' : ""}</div>
@@ -105,6 +108,9 @@ function openForm(id) {
   $("fDesc").value = b.description || "";
   $("fCat").innerHTML = '<option value="">Sans catégorie</option>' + CATS.map(c => `<option value="${c.id}">${esc(c.name)}</option>`).join("");
   $("fCat").value = b.category_id || "";
+  $("fLang").innerHTML = LANGS.map(l => `<option value="${esc(l.code)}">${esc(l.name)}</option>`).join("") || '<option value="fr">Français</option>';
+  $("fLang").value = b.language || "fr"; $("fPub").value = b.publisher || ""; $("fYear").value = b.publication_year || "";
+  $("fIsbn").value = b.isbn || ""; $("fLic").value = b.license || ""; $("fKw").value = b.keywords || "";
   ["fCover", "fPdf", "fAud"].forEach(k => { $(k).value = ""; });
   $("fRights").checked = false;
   $("fInfo").textContent = id ? "Choisir un nouveau fichier remplace l’ancien. Après modification, l’ouvrage repasse en validation."
@@ -130,6 +136,8 @@ $("form").addEventListener("submit", async e => {
     const rec = {
       title: $("fTitle").value.trim(), author: $("fAuthor").value.trim(), description: $("fDesc").value.trim(),
       category_id: Number($("fCat").value) || null,
+      language: $("fLang").value || "fr", publisher: $("fPub").value.trim() || null, publication_year: Number($("fYear").value) || null,
+      isbn: $("fIsbn").value.trim() || null, license: $("fLic").value.trim() || null, keywords: $("fKw").value.trim() || null, rejection_reason: null,
       submitted_by: me.id, status: "pending", is_premium: false, downloadable: false, rights_confirmed: true
     };
     if (cov) rec.cover_url = sb.storage.from("covers").getPublicUrl(await upload("covers", cov)).data.publicUrl;
@@ -143,4 +151,11 @@ $("form").addEventListener("submit", async e => {
   }
   $("fSave").disabled = false;
 });
-                                                                                                         
+
+/* ---------- Page publique de l'auteur ---------- */
+$("aSaveBio").onclick = async () => {
+  const bio = $("aBio").value.trim().slice(0, 600) || null, pub = $("aPublic").checked;
+  const { error } = await sb.from("profiles").update({ bio, author_public: pub }).eq("id", me.id);
+  $("aBioMsg").textContent = error ? "Enregistrement impossible. Avez-vous lancé le code SQL de cette étape ?" : (pub ? "Enregistré. Votre page apparaît dès que vous avez un livre publié." : "Enregistré. Votre page n’est pas publique.");
+  if (!error) { prof.bio = bio; prof.author_public = pub; }
+};
