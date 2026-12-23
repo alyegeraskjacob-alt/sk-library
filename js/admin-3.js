@@ -99,7 +99,7 @@ async function loadLog() {
 const _showTab = showTab;
 showTab = function (t) {
   _showTab(t);
-  ["pay", "log", "bak", "imp"].forEach(x => { $("t-" + x).hidden = x !== t; });
+  ["pay", "log", "bak", "imp", "map"].forEach(x => { $("t-" + x).hidden = x !== t; });
   if (t === "pay") loadPay();
   if (t === "log") loadLog();
 };
@@ -184,4 +184,28 @@ $("impGo").onclick = async () => {
   }
   $("impMsg").textContent = done + " livre(s) importé(s). Retrouvez-les dans l’onglet Ouvrages.";
   $("impGo").hidden = true; IMP = null; loadBooks();
+};
+
+/* ---------- Plan du site (sitemap.xml) ---------- */
+function buildSitemap(base, books, authors) {
+  const x = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const u = (loc, mod, pr) => `  <url><loc>${x(loc)}</loc>${mod ? "<lastmod>" + String(mod).slice(0, 10) + "</lastmod>" : ""}<priority>${pr}</priority></url>`;
+  return ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    u(base, "", "1.0"), u(base + "auteur.html", "", "0.5"), u(base + "legal.html", "", "0.3"),
+    ...books.map(b => u(base + "?livre=" + encodeURIComponent(b.id), b.created_at, "0.8")),
+    ...authors.map(a => u(base + "?auteur=" + encodeURIComponent(a.id), "", "0.6")), "</urlset>", ""].join("\n");
+}
+$("mapBtn").onclick = async () => {
+  $("mapMsg").textContent = "Préparation…";
+  const base = location.origin + location.pathname.replace(/[^/]*$/, "");
+  const [b, a] = await Promise.all([sb.from("books").select("id,created_at").eq("status", "published").order("created_at", { ascending: false }), sb.rpc("public_authors")]);
+  if (b.error) { $("mapMsg").textContent = "Impossible de lire les livres : " + b.error.message; return; }
+  const xml = buildSitemap(base, b.data || [], a.data || []);
+  $("mapText").value = xml; $("mapText").hidden = false; $("mapCopy").hidden = false;
+  $("mapGh").href = "https://github.com/alyegeraskjacob-alt/sk-library/edit/main/sitemap.xml"; $("mapGh").hidden = false;
+  $("mapMsg").textContent = (b.data || []).length + " livre(s) et " + (a.data || []).length + " page(s) d’auteur dans le plan. Copiez, ouvrez sitemap.xml sur GitHub, remplacez tout le texte, puis Commit changes.";
+};
+$("mapCopy").onclick = () => {
+  const t = $("mapText"); t.select();
+  (navigator.clipboard ? navigator.clipboard.writeText(t.value) : Promise.reject()).then(() => { $("mapMsg").textContent = "Copié."; }, () => { try { document.execCommand("copy"); $("mapMsg").textContent = "Copié."; } catch (e) { $("mapMsg").textContent = "Sélectionnez le texte et copiez-le à la main."; } });
 };
