@@ -32,7 +32,22 @@ function ficheLd(b) {
   s.textContent = JSON.stringify(o);
 }
 
+var SEO0 = { title: document.title, desc: (document.querySelector('meta[name="description"]') || {}).content || "", canon: (document.querySelector('link[rel="canonical"]') || {}).href || "" };
+function ficheSeo(b) {
+  document.title = b.t + (b.a ? " – " + b.a : "") + " – SK DIGITAL LIBRARY";
+  var m = document.querySelector('meta[name="description"]'), c = document.querySelector('link[rel="canonical"]');
+  if (m) m.setAttribute("content", (b.d || (b.t + " de " + b.a)).slice(0, 160));
+  if (c && b.id) c.setAttribute("href", bookUrl(b));
+}
+function ficheSeoReset() {
+  document.title = SEO0.title;
+  var m = document.querySelector('meta[name="description"]'), c = document.querySelector('link[rel="canonical"]');
+  if (m) m.setAttribute("content", SEO0.desc);
+  if (c && SEO0.canon) c.setAttribute("href", SEO0.canon);
+}
+
 function fiche(b) {
+  ficheSeo(b);
   if (!$("dSub")) { var s = document.createElement("p"); s.id = "dSub"; s.className = "dmeta"; $("dTitle").insertAdjacentElement("afterend", s); }
   $("dSub").textContent = b.st || ""; $("dSub").hidden = !b.st;
   if (!$("dInfo")) { var dl = document.createElement("dl"); dl.id = "dInfo"; dl.className = "dinfo"; $("dDesc").insertAdjacentElement("afterend", dl); }
@@ -60,10 +75,9 @@ function ficheTelecharger() {
   }).catch(function () { $("dNote").textContent = "Téléchargement impossible. Réessayez plus tard."; });
 }
 
-$("dlg").addEventListener("close", function () { var s = $("ldBook"); if (s) s.remove(); });
+$("dlg").addEventListener("close", function () { var s = $("ldBook"); if (s) s.remove(); ficheSeoReset(); });
 
 var ficheCss = document.createElement("style");
 ficheCss.textContent = ".dinfo{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:.88rem;margin:4px 0}" +
   ".dinfo dt{color:var(--muted)}.dinfo dd{margin:0;overflow-wrap:anywhere}#dSub{font-style:italic;margin:-6px 0 0}";
 document.head.appendChild(ficheCss);
-    
