@@ -5,6 +5,7 @@
 <title>Administration – SK DIGITAL LIBRARY</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Manrope:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/admin.css">
@@ -13,143 +14,149 @@
 <div class="wrap">
  <header class="top admbar">
   <a class="logo" href="admin.html">SK <b>DIGITAL</b> ADMIN</a>
-  <div class="who"><a href="index.html">Voir le site</a><span id="me"></span><button class="btn alt" id="out" type="button" hidden>Déconnexion</button></div>
+  <div class="who">
+   <a href="index.html">Voir le site</a>
+   <span id="me"></span>
+   <button class="btn alt" id="out" type="button" hidden>Déconnexion</button>
+  </div>
  </header>
 
- <div id="gate" class="pad">
-  <h1>Administration</h1>
-  <p class="lead">Réservé aux administrateurs.</p>
-  <form id="loginForm" class="aform" style="max-width:380px">
-   <label>E-mail<input id="lMail" type="email" required autocomplete="email"></label>
-   <label>Mot de passe<input id="lPass" type="password" required autocomplete="current-password"></label>
-   <p class="note" id="gMsg" role="status"></p>
-   <div class="dact"><button class="btn" type="submit">Se connecter</button></div>
-  </form>
- </div>
-
- <div id="app" class="pad" hidden>
-  <div class="tabs" role="tablist" aria-label="Sections">
-   <button type="button" role="tab" data-tab="stats">Tableau de bord</button>
-   <button type="button" role="tab" data-tab="books">Ouvrages</button>
-   <button type="button" role="tab" data-tab="cats">Catégories</button>
-   <button type="button" role="tab" data-tab="users">Utilisateurs</button>
-   <button type="button" role="tab" data-tab="revs">Avis</button>
-   <button type="button" role="tab" data-tab="pay">Paiements</button>
-   <button type="button" role="tab" data-tab="log">Journal</button>
-   <button type="button" role="tab" data-tab="imp">Importer</button>
-   <button type="button" role="tab" data-tab="map">Plan du site</button>
-   <button type="button" role="tab" data-tab="bak">Sauvegarde</button>
+ <main>
+  <div id="gate" class="pad">
+   <h1>Administration</h1>
+   <p class="lead">Réservé aux administrateurs.</p>
+   <form id="loginForm" class="aform" style="max-width:380px">
+    <label for="lMail">E-mail<input id="lMail" type="email" required autocomplete="email"></label>
+    <label for="lPass">Mot de passe<input id="lPass" type="password" required autocomplete="current-password"></label>
+    <p class="note" id="gMsg" role="status" aria-live="polite"></p>
+    <div class="dact"><button class="btn" type="submit">Se connecter</button></div>
+   </form>
   </div>
 
-  <div id="t-stats"></div>
-
-  <div id="t-books" hidden>
-   <div class="bar">
-    <label class="sel">Statut
-     <select id="bFilter"><option value="">Tous</option><option value="pending">En attente</option><option value="published">Publiés</option><option value="rejected">Rejetés</option></select>
-    </label>
-    <button class="btn" id="bAdd" type="button">Ajouter un ouvrage</button>
+  <div id="app" class="pad" hidden>
+   <div class="tabs" role="tablist" aria-label="Sections">
+    <button type="button" role="tab" id="tab-stats" data-tab="stats" aria-controls="t-stats" aria-selected="true">Tableau de bord</button>
+    <button type="button" role="tab" id="tab-books" data-tab="books" aria-controls="t-books" aria-selected="false">Ouvrages</button>
+    <button type="button" role="tab" id="tab-cats" data-tab="cats" aria-controls="t-cats" aria-selected="false">Catégories</button>
+    <button type="button" role="tab" id="tab-users" data-tab="users" aria-controls="t-users" aria-selected="false">Utilisateurs</button>
+    <button type="button" role="tab" id="tab-revs" data-tab="revs" aria-controls="t-revs" aria-selected="false">Avis</button>
+    <button type="button" role="tab" id="tab-pay" data-tab="pay" aria-controls="t-pay" aria-selected="false">Paiements</button>
+    <button type="button" role="tab" id="tab-log" data-tab="log" aria-controls="t-log" aria-selected="false">Journal</button>
+    <button type="button" role="tab" id="tab-imp" data-tab="imp" aria-controls="t-imp" aria-selected="false">Importer</button>
+    <button type="button" role="tab" id="tab-map" data-tab="map" aria-controls="t-map" aria-selected="false">Plan du site</button>
+    <button type="button" role="tab" id="tab-bak" data-tab="bak" aria-controls="t-bak" aria-selected="false">Sauvegarde</button>
    </div>
-   <div id="bList"></div>
-  </div>
 
-  <div id="t-cats" hidden>
-   <form class="bar" id="catForm"><input id="cName" class="inp" placeholder="Nouvelle catégorie" required aria-label="Nom de la catégorie"><button class="btn" type="submit">Ajouter</button></form>
-   <div id="cList"></div>
-   <h3 style="margin:28px 0 8px">Langues</h3>
-   <form class="bar" id="langForm"><input id="lCode" class="inp" placeholder="Code (ex. sw)" required maxlength="5" pattern="[a-z]{2,5}" aria-label="Code de la langue"><input id="lName" class="inp" placeholder="Nom (ex. Swahili)" required aria-label="Nom de la langue"><button class="btn" type="submit">Ajouter</button></form>
-   <div id="lList"></div>
-  </div>
+   <div id="t-stats" role="tabpanel" aria-labelledby="tab-stats"></div>
 
-  <div id="t-revs" hidden>
-   <div class="bar"><label class="sel">Afficher
-    <select id="rvFilter"><option value="flag">Signalés</option><option value="">Tous</option><option value="hidden">Masqués</option></select>
-   </label></div>
-   <div id="rvList"></div>
-  </div>
+   <div id="t-books" role="tabpanel" aria-labelledby="tab-books" hidden>
+    <div class="bar">
+     <label class="sel" for="bFilter">Statut
+      <select id="bFilter"><option value="">Tous</option><option value="pending">En attente</option><option value="published">Publiés</option><option value="rejected">Rejetés</option></select>
+     </label>
+     <button class="btn" id="bAdd" type="button">Ajouter un ouvrage</button>
+    </div>
+    <div id="bList"></div>
+   </div>
 
-  <div id="t-pay" hidden>
-   <p id="payTotal" class="lead"></p>
-   <div id="payList"></div>
-  </div>
+   <div id="t-cats" role="tabpanel" aria-labelledby="tab-cats" hidden>
+    <form class="bar" id="catForm"><input id="cName" class="inp" placeholder="Nouvelle catégorie" required aria-label="Nom de la catégorie"><button class="btn" type="submit">Ajouter</button></form>
+    <div id="cList"></div>
+    <h3 style="margin:28px 0 8px">Langues</h3>
+    <form class="bar" id="langForm"><input id="lCode" class="inp" placeholder="Code (ex. sw)" required maxlength="5" pattern="[a-z]{2,5}" aria-label="Code de la langue"><input id="lName" class="inp" placeholder="Nom (ex. Swahili)" required aria-label="Nom de la langue"><button class="btn" type="submit">Ajouter</button></form>
+    <div id="lList"></div>
+   </div>
 
-  <div id="t-log" hidden>
-   <p class="lead">Les actions sensibles : changements de statut des livres, comptes, avis et paiements.</p>
-   <div id="logList"></div>
-  </div>
+   <div id="t-revs" role="tabpanel" aria-labelledby="tab-revs" hidden>
+    <div class="bar"><label class="sel" for="rvFilter">Afficher
+     <select id="rvFilter"><option value="flag">Signalés</option><option value="">Tous</option><option value="hidden">Masqués</option></select>
+    </label></div>
+    <div id="rvList"></div>
+   </div>
 
-  <div id="t-map" hidden>
-   <p class="lead">Le plan du site (sitemap.xml) aide Google à trouver chaque livre et chaque page d’auteur. Générez-le après avoir ajouté des livres, puis collez-le dans le fichier sitemap.xml de GitHub. Une fois par mois suffit.</p>
-   <p class="bar"><button class="btn" id="mapBtn" type="button">Générer le plan du site</button><button class="btn alt" id="mapCopy" type="button" hidden>Copier</button><a class="btn alt" id="mapGh" href="#" target="_blank" rel="noopener noreferrer" hidden>Ouvrir sitemap.xml sur GitHub</a></p>
-   <p class="note" id="mapMsg" role="status"></p>
-   <textarea id="mapText" rows="10" class="inp" style="width:100%;font:.75rem ui-monospace,monospace" readonly aria-label="Plan du site" hidden></textarea>
-  </div>
+   <div id="t-pay" role="tabpanel" aria-labelledby="tab-pay" hidden>
+    <p id="payTotal" class="lead"></p>
+    <div id="payList"></div>
+   </div>
 
-  <div id="t-imp" hidden>
-   <p class="lead">Ajoutez plusieurs livres d’un coup à partir d’un tableau CSV. Collez le texte ci-dessous (ou choisissez un fichier .csv), puis touchez Analyser. Rien n’est ajouté avant que vous touchiez Importer.</p>
-   <label class="sel">Statut des livres importés
-    <select id="impStatus"><option value="published">Publié</option><option value="pending">En attente (à valider ensuite)</option></select>
-   </label>
-   <p><input type="file" id="impFile" accept=".csv,text/csv,text/plain" aria-label="Choisir un fichier CSV"></p>
-   <textarea id="impText" rows="8" class="inp" style="width:100%;font:.8rem ui-monospace,monospace" placeholder="titre;auteur;categorie;langue;annee;licence;lien;mots_cles;resume;premium" aria-label="Contenu du tableau CSV"></textarea>
-   <p class="bar"><button class="btn alt" id="impCheck" type="button">Analyser</button><button class="btn" id="impGo" type="button" hidden>Importer</button></p>
-   <div id="impPrev"></div>
-   <p class="note" id="impMsg" role="status"></p>
-  </div>
+   <div id="t-log" role="tabpanel" aria-labelledby="tab-log" hidden>
+    <p class="lead">Les actions sensibles : changements de statut des livres, comptes, avis et paiements.</p>
+    <div id="logList"></div>
+   </div>
 
-  <div id="t-bak" hidden>
-   <p class="lead">Téléchargez une copie de toutes vos données (livres, comptes, avis, paiements, journal) dans un seul fichier. Faites-le au moins une fois par mois et gardez le fichier en lieu sûr : il contient des adresses e-mail.</p>
-   <p><button class="btn" id="bkBtn" type="button">Télécharger la sauvegarde</button></p>
-   <p class="note" id="bkMsg" role="status"></p>
-   <p class="lead">Les fichiers (PDF, audio, couvertures) ne sont pas dans cette copie : ils restent dans le stockage de Supabase (menu Storage). Le code du site est conservé sur GitHub.</p>
-  </div>
+   <div id="t-map" role="tabpanel" aria-labelledby="tab-map" hidden>
+    <p class="lead">Le plan du site (sitemap.xml) aide Google à trouver chaque livre et chaque page d’auteur. Générez-le après avoir ajouté des livres, puis collez-le dans le fichier sitemap.xml de GitHub. Une fois par mois suffit.</p>
+    <p class="bar"><button class="btn" id="mapBtn" type="button">Générer le plan du site</button><button class="btn alt" id="mapCopy" type="button" hidden>Copier</button><a class="btn alt" id="mapGh" href="#" target="_blank" rel="noopener noreferrer" hidden>Ouvrir sitemap.xml sur GitHub</a></p>
+    <p class="note" id="mapMsg" role="status" aria-live="polite"></p>
+    <textarea id="mapText" rows="10" class="inp" style="width:100%;font:.75rem ui-monospace,monospace" readonly aria-label="Plan du site" hidden></textarea>
+   </div>
 
-  <div id="t-users" hidden>
-   <div class="bar"><input id="uSearch" class="inp" type="search" placeholder="Rechercher par nom ou e-mail" aria-label="Rechercher un utilisateur"></div>
-   <div id="uList"></div>
+   <div id="t-imp" role="tabpanel" aria-labelledby="tab-imp" hidden>
+    <p class="lead">Ajoutez plusieurs livres d’un coup à partir d’un tableau CSV. Collez le texte ci-dessous (ou choisissez un fichier .csv), puis touchez Analyser. Rien n’est ajouté avant que vous touchiez Importer.</p>
+    <label class="sel" for="impStatus">Statut des livres importés
+     <select id="impStatus"><option value="published">Publié</option><option value="pending">En attente (à valider ensuite)</option></select>
+    </label>
+    <p><input type="file" id="impFile" accept=".csv,text/csv,text/plain" aria-label="Choisir un fichier CSV"></p>
+    <textarea id="impText" rows="8" class="inp" style="width:100%;font:.8rem ui-monospace,monospace" placeholder="titre;auteur;categorie;langue;annee;licence;lien;mots_cles;resume;premium" aria-label="Contenu du tableau CSV"></textarea>
+    <p class="bar"><button class="btn alt" id="impCheck" type="button">Analyser</button><button class="btn" id="impGo" type="button" hidden>Importer</button></p>
+    <div id="impPrev"></div>
+    <p class="note" id="impMsg" role="status" aria-live="polite"></p>
+   </div>
+
+   <div id="t-bak" role="tabpanel" aria-labelledby="tab-bak" hidden>
+    <p class="lead">Téléchargez une copie de toutes vos données (livres, comptes, avis, paiements, journal) dans un seul fichier. Faites-le au moins une fois par mois et gardez le fichier en lieu sûr : il contient des adresses e-mail.</p>
+    <p><button class="btn" id="bkBtn" type="button">Télécharger la sauvegarde</button></p>
+    <p class="note" id="bkMsg" role="status" aria-live="polite"></p>
+    <p class="lead">Les fichiers (PDF, audio, couvertures) ne sont pas dans cette copie : ils restent dans le stockage de Supabase (menu Storage). Le code du site est conservé sur GitHub.</p>
+   </div>
+
+   <div id="t-users" role="tabpanel" aria-labelledby="tab-users" hidden>
+    <div class="bar"><input id="uSearch" class="inp" type="search" placeholder="Rechercher par nom ou e-mail" aria-label="Rechercher un utilisateur"></div>
+    <div id="uList"></div>
+   </div>
   </div>
- </div>
+ </main>
 </div>
 
-<p id="toast" class="toast" role="status"></p>
+<p id="toast" class="toast" role="status" aria-live="polite"></p>
 
 <dialog id="bkDlg" class="adm-dlg" aria-labelledby="bkTitle">
  <div class="dbody">
   <h3 id="bkTitle">Ouvrage</h3>
   <form id="bkForm" class="aform">
-   <label>Titre<input id="fTitle" required></label>
-   <label>Auteur<input id="fAuthor" required></label>
-   <label>Description<textarea id="fDesc" rows="3"></textarea></label>
-   <label>Sous-titre<input id="fSub"></label>
-   <label>Éditeur<input id="fPub"></label>
-   <label>Année de publication<input id="fYear" type="number" min="0" max="2100" inputmode="numeric"></label>
-   <label>Nombre de pages<input id="fPages" type="number" min="1" inputmode="numeric"></label>
-   <label>ISBN<input id="fIsbn"></label>
-   <label>Langue du livre<select id="fLang"></select></label>
-   <label>Langue originale<select id="fOlg"></select></label>
+   <label for="fTitle">Titre<input id="fTitle" required></label>
+   <label for="fAuthor">Auteur<input id="fAuthor" required></label>
+   <label for="fDesc">Description<textarea id="fDesc" rows="3"></textarea></label>
+   <label for="fSub">Sous-titre<input id="fSub"></label>
+   <label for="fPub">Éditeur<input id="fPub"></label>
+   <label for="fYear">Année de publication<input id="fYear" type="number" min="1000" max="2100" inputmode="numeric"></label>
+   <label for="fPages">Nombre de pages<input id="fPages" type="number" min="1" inputmode="numeric"></label>
+   <label for="fIsbn">ISBN<input id="fIsbn" placeholder="978-…"></label>
+   <label for="fLang">Langue du livre<select id="fLang"></select></label>
+   <label for="fOlg">Langue originale<select id="fOlg"></select></label>
    <label class="chk"><input type="checkbox" id="fTr"> C’est une traduction</label>
-   <label>Licence et conditions de diffusion<input id="fLic" placeholder="Domaine public, CC BY, autorisation de l’auteur…"></label>
-   <label>Mots-clés (séparés par des virgules)<input id="fKw"></label>
-   <label>Catégorie<select id="fCat"></select></label>
-   <label>Statut<select id="fStatus"><option value="pending">En attente</option><option value="published">Publié</option><option value="rejected">Rejeté</option></select></label>
+   <label for="fLic">Licence et conditions de diffusion<input id="fLic" placeholder="Domaine public, CC BY, autorisation de l’auteur…"></label>
+   <label for="fKw">Mots-clés (séparés par des virgules)<input id="fKw"></label>
+   <label for="fCat">Catégorie<select id="fCat"></select></label>
+   <label for="fStatus">Statut<select id="fStatus"><option value="pending">En attente</option><option value="published">Publié</option><option value="rejected">Rejeté</option></select></label>
    <label class="chk"><input type="checkbox" id="fPrem"> Réservé aux abonnés Premium</label>
    <label class="chk"><input type="checkbox" id="fDl"> Téléchargement autorisé</label>
-   <label>Couleur de couverture<input type="color" id="fCol" value="#123a8f"></label>
-   <label>Lien externe légal (facultatif, https)<input type="url" id="fUrl" placeholder="https://…"></label>
-   <label>Image de couverture<input type="file" id="fCover" accept="image/*"></label>
-   <label>Fichier PDF<input type="file" id="fPdf" accept="application/pdf"></label>
-   <label>Fichier audio<input type="file" id="fAud" accept="audio/*"></label>
-   <p class="note" id="fInfo"></p>
+   <label for="fCol">Couleur de couverture<input type="color" id="fCol" value="#123a8f"></label>
+   <label for="fUrl">Lien externe légal (facultatif, https)<input type="url" id="fUrl" placeholder="https://…"></label>
+   <label for="fCover">Image de couverture<input type="file" id="fCover" accept="image/*"></label>
+   <label for="fPdf">Fichier PDF<input type="file" id="fPdf" accept="application/pdf"></label>
+   <label for="fAud">Fichier audio<input type="file" id="fAud" accept="audio/*"></label>
+   <p class="note" id="fInfo" aria-live="polite"></p>
    <div class="dact"><button class="btn" id="fSave" type="submit">Enregistrer</button><button class="btn alt" id="fCancel" type="button">Annuler</button></div>
   </form>
  </div>
 </dialog>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.111.0/dist/umd/supabase.min.js"></script>
-<script src="js/config.js"></script>
-<script src="js/admin-1.js"></script>
-<script src="js/admin-2.js"></script>
-<script src="js/admin-3.js"></script>
-<script src="js/captcha.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.111.0/dist/umd/supabase.min.js" defer></script>
+<script src="js/config.js" defer></script>
+<script src="js/admin-1.js" defer></script>
+<script src="js/admin-2.js" defer></script>
+<script src="js/admin-3.js" defer></script>
+<script src="js/captcha.js" defer></script>
 </body>
 </html>
