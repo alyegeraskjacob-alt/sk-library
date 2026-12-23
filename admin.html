@@ -37,6 +37,7 @@
    <button type="button" role="tab" data-tab="pay">Paiements</button>
    <button type="button" role="tab" data-tab="log">Journal</button>
    <button type="button" role="tab" data-tab="imp">Importer</button>
+   <button type="button" role="tab" data-tab="map">Plan du site</button>
    <button type="button" role="tab" data-tab="bak">Sauvegarde</button>
   </div>
 
@@ -75,6 +76,13 @@
   <div id="t-log" hidden>
    <p class="lead">Les actions sensibles : changements de statut des livres, comptes, avis et paiements.</p>
    <div id="logList"></div>
+  </div>
+
+  <div id="t-map" hidden>
+   <p class="lead">Le plan du site (sitemap.xml) aide Google à trouver chaque livre et chaque page d’auteur. Générez-le après avoir ajouté des livres, puis collez-le dans le fichier sitemap.xml de GitHub. Une fois par mois suffit.</p>
+   <p class="bar"><button class="btn" id="mapBtn" type="button">Générer le plan du site</button><button class="btn alt" id="mapCopy" type="button" hidden>Copier</button><a class="btn alt" id="mapGh" href="#" target="_blank" rel="noopener noreferrer" hidden>Ouvrir sitemap.xml sur GitHub</a></p>
+   <p class="note" id="mapMsg" role="status"></p>
+   <textarea id="mapText" rows="10" class="inp" style="width:100%;font:.75rem ui-monospace,monospace" readonly aria-label="Plan du site" hidden></textarea>
   </div>
 
   <div id="t-imp" hidden>
