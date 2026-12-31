@@ -3,7 +3,7 @@
    Les livres (titres, descriptions) ne sont jamais traduits ; les pages légales, l'espace auteur et l'administration restent en français. */
 
 var UILANG = (function () { try { return localStorage.getItem("skdl:lang") === "en" ? "en" : "fr"; } catch (e) { return "fr"; } })();
-var EN = Object.assign({}, typeof EN1 !== "undefined" ? EN1 : {}, typeof EN2 !== "undefined" ? EN2 : {});
+var EN = Object.assign({}, typeof EN1 !== "undefined" ? EN1 : {}, typeof EN2 !== "undefined" ? EN2 : {}, typeof EN3 !== "undefined" ? EN3 : {});
 
 function dur(s) { return s.replace(/^1 mois$/, "1 month").replace(/^1 an$/, "1 year").replace(/^(\d+) mois$/, "$1 months").replace(/^(\d+) ans$/, "$1 years"); }
 function plural(n, one, many) { return n + " " + (n === 1 ? one : many); }
